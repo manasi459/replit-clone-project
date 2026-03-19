@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+tmp/
+mock_s3/
+*.log
+.DS_Store
+test-pty.js

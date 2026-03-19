@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: replit-clone-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: S3_BUCKET
+        value: my-bucket
+      - key: AWS_ACCESS_KEY_ID
+        value: my-access-key  
+      - key: AWS_SECRET_ACCESS_KEY
+        value: my-secret-key
+      - key: S3_ENDPOINT
+        value: http://localhost:9000
+
+  - type: web
+    name: replit-clone-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
